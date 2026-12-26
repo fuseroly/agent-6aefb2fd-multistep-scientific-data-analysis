@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 dev/debug_types.py
 
+playground-arm.zip
+submit_response.json
+attempt_182853_status.json
+trace.jsonl
+
