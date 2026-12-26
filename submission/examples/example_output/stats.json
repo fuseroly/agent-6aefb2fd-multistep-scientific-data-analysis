@@ -1,0 +1,146 @@
+{
+  "alpha": 0.05,
+  "target": "yield_g",
+  "group": "treatment",
+  "numeric_columns": [
+    "yield_g",
+    "ph"
+  ],
+  "tests": [
+    {
+      "comparison": "across 3 groups",
+      "test": "one-way ANOVA",
+      "stat_name": "F",
+      "stat": 9.302666434350176,
+      "p": 0.0006845679249645258,
+      "effect": "eta²",
+      "effect_value": 0.37506719122209203,
+      "df1": 2,
+      "df2": 31,
+      "is_primary": true
+    },
+    {
+      "comparison": "across 3 groups",
+      "test": "Kruskal–Wallis",
+      "stat_name": "H",
+      "stat": 13.174744040342315,
+      "p": 0.001377655661839706,
+      "effect": "epsilon²",
+      "effect_value": 0.3604756142045908,
+      "df1": 2,
+      "is_primary": false
+    }
+  ],
+  "posthoc": [
+    {
+      "group_a": "A",
+      "group_b": "B",
+      "test": "Tukey HSD",
+      "mean_diff": -2.445166666666667,
+      "p_raw": 0.0010727094909152024,
+      "p_holm": 0.003218128472745607,
+      "significant_holm": true
+    },
+    {
+      "group_a": "A",
+      "group_b": "C",
+      "test": "Tukey HSD",
+      "mean_diff": -0.48850000000000016,
+      "p_raw": 0.7078442186501355,
+      "p_holm": 0.7078442186501355,
+      "significant_holm": false
+    },
+    {
+      "group_a": "B",
+      "group_b": "C",
+      "test": "Tukey HSD",
+      "mean_diff": 1.956666666666667,
+      "p_raw": 0.0059368693892827284,
+      "p_holm": 0.011873738778565457,
+      "significant_holm": true
+    }
+  ],
+  "assumptions": [
+    {
+      "test": "Shapiro-Wilk",
+      "stat": 0.9725391438759138,
+      "p": 0.5348819536804651,
+      "n": 34,
+      "scope": "residuals of target after group means"
+    },
+    {
+      "test": "Levene (Brown–Forsythe)",
+      "stat": 1.0803067922524419,
+      "p": 0.35193025748344564,
+      "scope": "variance homogeneity across groups"
+    }
+  ],
+  "correlations": "correlations.csv",
+  "categorical_tests": [],
+  "primary_findings": [
+    {
+      "claim": "按 treatment 分组比较 yield_g：one-way ANOVA（F=9.303, p=6.846e-04, n=34, df=2,31），检出显著差异（α=0.05）；效应量 eta²=0.3751。",
+      "source": "stats.json#/tests",
+      "numbers": {
+        "stat": 9.302666434350176,
+        "p": 0.0006845679249645258,
+        "effect": 0.37506719122209203
+      }
+    },
+    {
+      "claim": "组 B: n=12, 均值=12.43, 标准差=1.376",
+      "source": "descriptive_by_group.csv",
+      "numbers": {
+        "n": 12,
+        "mean": 12.429166666666667,
+        "sd": 1.3762429643670109
+      }
+    },
+    {
+      "claim": "组 C: n=12, 均值=10.47, 标准差=1.731",
+      "source": "descriptive_by_group.csv",
+      "numbers": {
+        "n": 12,
+        "mean": 10.4725,
+        "sd": 1.730518183035989
+      }
+    },
+    {
+      "claim": "组 A: n=10, 均值=9.984, 标准差=1.044",
+      "source": "descriptive_by_group.csv",
+      "numbers": {
+        "n": 10,
+        "mean": 9.984,
+        "sd": 1.0437134557807415
+      }
+    },
+    {
+      "claim": "多重比较（Holm 校正）后显著的两两对比 2/3 组",
+      "source": "posthoc.csv",
+      "numbers": {
+        "significant_pairs": 2
+      }
+    },
+    {
+      "claim": "最强线性相关：yield_g 与 ph，Pearson r=-0.4536（p=0.007054, n=34）",
+      "source": "correlations.csv",
+      "numbers": {
+        "r": -0.4535914443202632,
+        "p": 0.007053961622305054
+      }
+    }
+  ],
+  "descriptive": "descriptive.csv",
+  "descriptive_by_group": "descriptive_by_group.csv",
+  "group_comparison": {
+    "group": "treatment",
+    "target": "yield_g",
+    "k": 3,
+    "n": 34,
+    "group_n": {
+      "A": 10,
+      "B": 12,
+      "C": 12
+    }
+  }
+}

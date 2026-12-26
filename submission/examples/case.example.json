@@ -1,0 +1,35 @@
+{
+  "case_id": "example-treatment",
+  "task": "比较三种处理 (treatment) 的产量 yield_g 是否有差异；说明缺失值与重复记录的处理方式，给出检验、图与结论。",
+  "data": {
+    "file": "data/treatment_example_synthetic.csv"
+  },
+  "data_dictionary": {
+    "sample_id": {
+      "type": "identifier"
+    },
+    "treatment": {
+      "type": "categorical",
+      "role": "group"
+    },
+    "yield_g": {
+      "type": "numeric",
+      "unit": "g",
+      "role": "target"
+    },
+    "ph": {
+      "type": "numeric"
+    }
+  },
+  "output_contract": [
+    "case_id",
+    "status",
+    "answer",
+    "cleaned_table",
+    "test_results",
+    "figures",
+    "evidence",
+    "anomalies"
+  ],
+  "_notice": "SYNTHETIC example for documentation only; not an official case."
+}

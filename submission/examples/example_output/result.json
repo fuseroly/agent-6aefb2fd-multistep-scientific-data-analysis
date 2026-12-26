@@ -1,0 +1,594 @@
+{
+  "case_id": "example-treatment",
+  "status": "complete",
+  "answer": [
+    {
+      "claim": "按 treatment 分组比较 yield_g：one-way ANOVA（F=9.303, p=6.846e-04, n=34, df=2,31），检出显著差异（α=0.05）；效应量 eta²=0.3751。",
+      "source": "stats.json#/tests",
+      "numbers": {
+        "stat": 9.302666434350176,
+        "p": 0.0006845679249645258,
+        "effect": 0.37506719122209203
+      }
+    },
+    {
+      "claim": "组 B: n=12, 均值=12.43, 标准差=1.376",
+      "source": "descriptive_by_group.csv",
+      "numbers": {
+        "n": 12,
+        "mean": 12.429166666666667,
+        "sd": 1.3762429643670109
+      }
+    },
+    {
+      "claim": "组 C: n=12, 均值=10.47, 标准差=1.731",
+      "source": "descriptive_by_group.csv",
+      "numbers": {
+        "n": 12,
+        "mean": 10.4725,
+        "sd": 1.730518183035989
+      }
+    },
+    {
+      "claim": "组 A: n=10, 均值=9.984, 标准差=1.044",
+      "source": "descriptive_by_group.csv",
+      "numbers": {
+        "n": 10,
+        "mean": 9.984,
+        "sd": 1.0437134557807415
+      }
+    },
+    {
+      "claim": "多重比较（Holm 校正）后显著的两两对比 2/3 组",
+      "source": "posthoc.csv",
+      "numbers": {
+        "significant_pairs": 2
+      }
+    },
+    {
+      "claim": "最强线性相关：yield_g 与 ph，Pearson r=-0.4536（p=0.007054, n=34）",
+      "source": "correlations.csv",
+      "numbers": {
+        "r": -0.4535914443202632,
+        "p": 0.007053961622305054
+      }
+    }
+  ],
+  "cleaned_table": "cleaned.csv",
+  "test_results": {
+    "stats": "stats.json",
+    "descriptive": "descriptive.csv",
+    "descriptive_by_group": "descriptive_by_group.csv",
+    "tests": "tests.csv",
+    "posthoc": "posthoc.csv",
+    "correlations": "correlations.csv",
+    "primary_findings": [
+      {
+        "claim": "按 treatment 分组比较 yield_g：one-way ANOVA（F=9.303, p=6.846e-04, n=34, df=2,31），检出显著差异（α=0.05）；效应量 eta²=0.3751。",
+        "source": "stats.json#/tests",
+        "numbers": {
+          "stat": 9.302666434350176,
+          "p": 0.0006845679249645258,
+          "effect": 0.37506719122209203
+        }
+      },
+      {
+        "claim": "组 B: n=12, 均值=12.43, 标准差=1.376",
+        "source": "descriptive_by_group.csv",
+        "numbers": {
+          "n": 12,
+          "mean": 12.429166666666667,
+          "sd": 1.3762429643670109
+        }
+      },
+      {
+        "claim": "组 C: n=12, 均值=10.47, 标准差=1.731",
+        "source": "descriptive_by_group.csv",
+        "numbers": {
+          "n": 12,
+          "mean": 10.4725,
+          "sd": 1.730518183035989
+        }
+      },
+      {
+        "claim": "组 A: n=10, 均值=9.984, 标准差=1.044",
+        "source": "descriptive_by_group.csv",
+        "numbers": {
+          "n": 10,
+          "mean": 9.984,
+          "sd": 1.0437134557807415
+        }
+      },
+      {
+        "claim": "多重比较（Holm 校正）后显著的两两对比 2/3 组",
+        "source": "posthoc.csv",
+        "numbers": {
+          "significant_pairs": 2
+        }
+      },
+      {
+        "claim": "最强线性相关：yield_g 与 ph，Pearson r=-0.4536（p=0.007054, n=34）",
+        "source": "correlations.csv",
+        "numbers": {
+          "r": -0.4535914443202632,
+          "p": 0.007053961622305054
+        }
+      }
+    ],
+    "assumptions": [
+      {
+        "test": "Shapiro-Wilk",
+        "stat": 0.9725391438759138,
+        "p": 0.5348819536804651,
+        "n": 34,
+        "scope": "residuals of target after group means"
+      },
+      {
+        "test": "Levene (Brown–Forsythe)",
+        "stat": 1.0803067922524419,
+        "p": 0.35193025748344564,
+        "scope": "variance homogeneity across groups"
+      }
+    ],
+    "group_comparison": {
+      "group": "treatment",
+      "target": "yield_g",
+      "k": 3,
+      "n": 34,
+      "group_n": {
+        "A": 10,
+        "B": 12,
+        "C": 12
+      }
+    },
+    "alpha": 0.05
+  },
+  "figures": [
+    {
+      "png": "figures/fig1_group_comparison.png",
+      "pdf": "figures/fig1_group_comparison.pdf",
+      "type": "box+strip",
+      "x": "treatment",
+      "y": "yield_g",
+      "aggregation": "raw observations per group",
+      "error_representation": "box=IQR, whiskers=1.5×IQR, mean marker",
+      "n": 34,
+      "caption": "图1 各 treatment 组的 yield_g 分布（每点一个观测，箱体为四分位距，菱形为均值）"
+    },
+    {
+      "png": "figures/fig2_hist_yield_g.png",
+      "pdf": "figures/fig2_hist_yield_g.pdf",
+      "type": "histogram",
+      "x": "yield_g",
+      "aggregation": "counts in 7 equal-width bins",
+      "error_representation": "none",
+      "n": 34,
+      "caption": "图2 yield_g 的分布直方图（虚线均值，点线中位数）"
+    },
+    {
+      "png": "figures/fig3_hist_ph.png",
+      "pdf": "figures/fig3_hist_ph.pdf",
+      "type": "histogram",
+      "x": "ph",
+      "aggregation": "counts in 7 equal-width bins",
+      "error_representation": "none",
+      "n": 34,
+      "caption": "图3 ph 的分布直方图（虚线均值，点线中位数）"
+    },
+    {
+      "png": "figures/fig4_scatter.png",
+      "pdf": "figures/fig4_scatter.pdf",
+      "type": "scatter+OLS",
+      "x": "yield_g",
+      "y": "ph",
+      "aggregation": "raw observations",
+      "error_representation": "none (OLS line drawn, no CI band)",
+      "n": 34,
+      "caption": "图4 yield_g 与 ph 的散点图及最小二乘直线"
+    },
+    {
+      "png": "figures/fig5_correlation.png",
+      "pdf": "figures/fig5_correlation.pdf",
+      "type": "correlation heatmap",
+      "x": [
+        "yield_g",
+        "ph"
+      ],
+      "aggregation": "pairwise complete Pearson r",
+      "error_representation": "none",
+      "n": 34,
+      "caption": "图5 数值变量 Pearson 相关矩阵"
+    },
+    {
+      "png": "figures/fig6_counts.png",
+      "pdf": "figures/fig6_counts.pdf",
+      "type": "bar (counts)",
+      "x": "treatment",
+      "aggregation": "row counts per category",
+      "error_representation": "none",
+      "n": 34,
+      "caption": "图6 各 treatment 组的样本量"
+    }
+  ],
+  "evidence": {
+    "sources": [
+      {
+        "path": "<skill>/../submission\\examples\\data\\treatment_example_synthetic.csv",
+        "sha256": "b979393154c024706b1015950b03004529a80ce78ff2e6dbb031c2505f075792",
+        "bytes": 639,
+        "role": "primary",
+        "table": null
+      }
+    ],
+    "code": [
+      "<skill>/scripts/run_analysis.py",
+      "<skill>/scripts/selfcheck.py",
+      "<skill>/scripts/sql_query.py"
+    ],
+    "environment": "environment.json",
+    "environment_versions": {
+      "python": "3.15.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "skill": "multistep-scientific-data-analysis v1.0.0"
+    },
+    "log": "../example_work/run.log",
+    "command": "python <skill>/scripts/run_analysis.py --case <skill>/../submission\\examples\\case.example.json --config <plan.json> --out <skill>/../dev\\runs\\example_out --work <skill>/../dev\\runs\\example_work",
+    "artifacts": [
+      "cleaned.csv",
+      "cleaning_ledger.json",
+      "column_map.json",
+      "correlations.csv",
+      "descriptive.csv",
+      "descriptive_by_group.csv",
+      "environment.json",
+      "figures.json",
+      "figures/fig1_group_comparison.pdf",
+      "figures/fig1_group_comparison.png",
+      "figures/fig2_hist_yield_g.pdf",
+      "figures/fig2_hist_yield_g.png",
+      "figures/fig3_hist_ph.pdf",
+      "figures/fig3_hist_ph.png",
+      "figures/fig4_scatter.pdf",
+      "figures/fig4_scatter.png",
+      "figures/fig5_correlation.pdf",
+      "figures/fig5_correlation.png",
+      "figures/fig6_counts.pdf",
+      "figures/fig6_counts.png",
+      "missing_values.csv",
+      "posthoc.csv",
+      "report.md",
+      "report_numbers.json",
+      "result.json",
+      "stats.json",
+      "tests.csv"
+    ]
+  },
+  "anomalies": [],
+  "run_status": {
+    "state": "complete",
+    "engine": "multistep-scientific-data-analysis v1.0.0",
+    "started_at": null,
+    "duration_s": 1.68,
+    "finished_at": "2026-12-26T11:42:35+00:00"
+  },
+  "input": {
+    "case_json": "<skill>/../submission\\examples\\case.example.json",
+    "task_md": null,
+    "data_files": [
+      {
+        "path": "<skill>/../submission\\examples\\data\\treatment_example_synthetic.csv",
+        "kind": "csv",
+        "origin": "case.json reference",
+        "role": "primary",
+        "sha256": "b979393154c024706b1015950b03004529a80ce78ff2e6dbb031c2505f075792",
+        "bytes": 639,
+        "encoding": "utf-8",
+        "separator": ",",
+        "comment_lines_skipped": 0,
+        "rows": 38
+      }
+    ],
+    "dictionary_fields": [
+      "sample_id",
+      "treatment",
+      "yield_g",
+      "ph"
+    ],
+    "target": "yield_g",
+    "group": "treatment",
+    "id": "sample_id",
+    "roles_inferred": []
+  },
+  "results": {
+    "cleaned_table": "cleaned.csv",
+    "n_rows_raw": 38,
+    "n_rows_clean": 34,
+    "n_rows_removed": 4,
+    "columns_clean": [
+      "sample_id",
+      "treatment",
+      "yield_g",
+      "ph"
+    ],
+    "cleaning_ledger": "cleaning_ledger.json",
+    "column_map": "column_map.json",
+    "missing_values": "missing_values.csv",
+    "statistics": {
+      "stats": "stats.json",
+      "descriptive": "descriptive.csv",
+      "descriptive_by_group": "descriptive_by_group.csv",
+      "tests": "tests.csv",
+      "posthoc": "posthoc.csv",
+      "correlations": "correlations.csv",
+      "primary_findings": [
+        {
+          "claim": "按 treatment 分组比较 yield_g：one-way ANOVA（F=9.303, p=6.846e-04, n=34, df=2,31），检出显著差异（α=0.05）；效应量 eta²=0.3751。",
+          "source": "stats.json#/tests",
+          "numbers": {
+            "stat": 9.302666434350176,
+            "p": 0.0006845679249645258,
+            "effect": 0.37506719122209203
+          }
+        },
+        {
+          "claim": "组 B: n=12, 均值=12.43, 标准差=1.376",
+          "source": "descriptive_by_group.csv",
+          "numbers": {
+            "n": 12,
+            "mean": 12.429166666666667,
+            "sd": 1.3762429643670109
+          }
+        },
+        {
+          "claim": "组 C: n=12, 均值=10.47, 标准差=1.731",
+          "source": "descriptive_by_group.csv",
+          "numbers": {
+            "n": 12,
+            "mean": 10.4725,
+            "sd": 1.730518183035989
+          }
+        },
+        {
+          "claim": "组 A: n=10, 均值=9.984, 标准差=1.044",
+          "source": "descriptive_by_group.csv",
+          "numbers": {
+            "n": 10,
+            "mean": 9.984,
+            "sd": 1.0437134557807415
+          }
+        },
+        {
+          "claim": "多重比较（Holm 校正）后显著的两两对比 2/3 组",
+          "source": "posthoc.csv",
+          "numbers": {
+            "significant_pairs": 2
+          }
+        },
+        {
+          "claim": "最强线性相关：yield_g 与 ph，Pearson r=-0.4536（p=0.007054, n=34）",
+          "source": "correlations.csv",
+          "numbers": {
+            "r": -0.4535914443202632,
+            "p": 0.007053961622305054
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "test": "Shapiro-Wilk",
+          "stat": 0.9725391438759138,
+          "p": 0.5348819536804651,
+          "n": 34,
+          "scope": "residuals of target after group means"
+        },
+        {
+          "test": "Levene (Brown–Forsythe)",
+          "stat": 1.0803067922524419,
+          "p": 0.35193025748344564,
+          "scope": "variance homogeneity across groups"
+        }
+      ],
+      "group_comparison": {
+        "group": "treatment",
+        "target": "yield_g",
+        "k": 3,
+        "n": 34,
+        "group_n": {
+          "A": 10,
+          "B": 12,
+          "C": 12
+        }
+      },
+      "alpha": 0.05
+    },
+    "figures": [
+      {
+        "png": "figures/fig1_group_comparison.png",
+        "pdf": "figures/fig1_group_comparison.pdf",
+        "type": "box+strip",
+        "x": "treatment",
+        "y": "yield_g",
+        "aggregation": "raw observations per group",
+        "error_representation": "box=IQR, whiskers=1.5×IQR, mean marker",
+        "n": 34,
+        "caption": "图1 各 treatment 组的 yield_g 分布（每点一个观测，箱体为四分位距，菱形为均值）"
+      },
+      {
+        "png": "figures/fig2_hist_yield_g.png",
+        "pdf": "figures/fig2_hist_yield_g.pdf",
+        "type": "histogram",
+        "x": "yield_g",
+        "aggregation": "counts in 7 equal-width bins",
+        "error_representation": "none",
+        "n": 34,
+        "caption": "图2 yield_g 的分布直方图（虚线均值，点线中位数）"
+      },
+      {
+        "png": "figures/fig3_hist_ph.png",
+        "pdf": "figures/fig3_hist_ph.pdf",
+        "type": "histogram",
+        "x": "ph",
+        "aggregation": "counts in 7 equal-width bins",
+        "error_representation": "none",
+        "n": 34,
+        "caption": "图3 ph 的分布直方图（虚线均值，点线中位数）"
+      },
+      {
+        "png": "figures/fig4_scatter.png",
+        "pdf": "figures/fig4_scatter.pdf",
+        "type": "scatter+OLS",
+        "x": "yield_g",
+        "y": "ph",
+        "aggregation": "raw observations",
+        "error_representation": "none (OLS line drawn, no CI band)",
+        "n": 34,
+        "caption": "图4 yield_g 与 ph 的散点图及最小二乘直线"
+      },
+      {
+        "png": "figures/fig5_correlation.png",
+        "pdf": "figures/fig5_correlation.pdf",
+        "type": "correlation heatmap",
+        "x": [
+          "yield_g",
+          "ph"
+        ],
+        "aggregation": "pairwise complete Pearson r",
+        "error_representation": "none",
+        "n": 34,
+        "caption": "图5 数值变量 Pearson 相关矩阵"
+      },
+      {
+        "png": "figures/fig6_counts.png",
+        "pdf": "figures/fig6_counts.pdf",
+        "type": "bar (counts)",
+        "x": "treatment",
+        "aggregation": "row counts per category",
+        "error_representation": "none",
+        "n": 34,
+        "caption": "图6 各 treatment 组的样本量"
+      }
+    ],
+    "report": "report.md",
+    "report_numbers": "report_numbers.json",
+    "extra": []
+  },
+  "uncertainty": [
+    {
+      "scope": "multiple comparisons",
+      "detail": "3 pairwise tests; Holm-adjusted p-values reported",
+      "impact": "use p_holm for decisions"
+    }
+  ],
+  "change_records": [
+    {
+      "step": "drop_exact_duplicates",
+      "rule": "remove rows identical in all columns (keep first)",
+      "columns": [],
+      "rows_before": 38,
+      "rows_after": 36,
+      "rows_removed": 2,
+      "cells_changed": null,
+      "status": "done",
+      "details": {
+        "removed": 2
+      },
+      "at": "2026-12-26T11:42:33+00:00"
+    },
+    {
+      "step": "drop_missing_target",
+      "rule": "remove rows where the target 'yield_g' is missing",
+      "columns": [],
+      "rows_before": 36,
+      "rows_after": 34,
+      "rows_removed": 2,
+      "cells_changed": null,
+      "status": "done",
+      "details": {
+        "target": "yield_g"
+      },
+      "at": "2026-12-26T11:42:33+00:00"
+    },
+    {
+      "step": "impute_missing",
+      "rule": "missing in 'ph' imputed with median = 6.48; indicator column _was_missing_ph added",
+      "columns": [
+        "ph"
+      ],
+      "rows_before": 34,
+      "rows_after": 34,
+      "rows_removed": 0,
+      "cells_changed": 1,
+      "status": "done",
+      "details": {
+        "column": "ph",
+        "n": 1,
+        "fill": 6.48
+      },
+      "at": "2026-12-26T11:42:33+00:00"
+    },
+    {
+      "step": "flag_outliers",
+      "rule": "IQR rule (1.5×IQR outside Q1/Q3) or robust |z|>3.5 → flag column _outlier_<col>; rows kept",
+      "columns": [
+        "yield_g",
+        "ph"
+      ],
+      "rows_before": 34,
+      "rows_after": 34,
+      "rows_removed": 0,
+      "cells_changed": null,
+      "status": "done",
+      "details": {
+        "counts": {
+          "yield_g": {
+            "iqr_flags": 0,
+            "robust_z_flags": 0,
+            "bounds": [
+              6.5575,
+              15.2375
+            ]
+          },
+          "ph": {
+            "iqr_flags": 0,
+            "robust_z_flags": 0,
+            "bounds": [
+              5.8412500000000005,
+              7.13125
+            ]
+          }
+        }
+      },
+      "at": "2026-12-26T11:42:33+00:00"
+    }
+  ],
+  "notes": [],
+  "_contract": {
+    "mode": "fields",
+    "required_fields": [
+      "case_id",
+      "status",
+      "answer",
+      "cleaned_table",
+      "test_results",
+      "figures",
+      "evidence",
+      "anomalies"
+    ],
+    "mapped": {
+      "case_id": "case_id",
+      "status": "status",
+      "answer": "results.statistics.primary_findings",
+      "cleaned_table": "results.cleaned_table",
+      "test_results": "results.statistics",
+      "figures": "results.figures",
+      "evidence": "evidence",
+      "anomalies": "anomalies"
+    },
+    "unmapped": [],
+    "note": "contract fields are top-level; canonical keys follow when additional properties are allowed"
+  }
+}

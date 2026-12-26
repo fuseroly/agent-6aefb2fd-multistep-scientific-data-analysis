@@ -1,0 +1,3 @@
+comparison,test,stat_name,stat,p,effect,effect_value,df1,df2,is_primary
+across 3 groups,one-way ANOVA,F,9.302666434350176,0.0006845679249645258,eta²,0.37506719122209203,2,31.0,True
+across 3 groups,Kruskal–Wallis,H,13.174744040342315,0.001377655661839706,epsilon²,0.3604756142045908,2,,False

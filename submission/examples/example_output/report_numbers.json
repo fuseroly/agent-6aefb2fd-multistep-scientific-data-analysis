@@ -1,0 +1,92 @@
+[
+  {
+    "key": "n_raw",
+    "value": 38,
+    "source": "cleaning_ledger.json"
+  },
+  {
+    "key": "n_clean",
+    "value": 34,
+    "source": "cleaning_ledger.json"
+  },
+  {
+    "key": "n_removed",
+    "value": 4,
+    "source": "cleaning_ledger.json"
+  },
+  {
+    "key": "stats.json#/tests:stat",
+    "value": 9.302666434350176,
+    "source": "stats.json#/tests"
+  },
+  {
+    "key": "stats.json#/tests:p",
+    "value": 0.0006845679249645258,
+    "source": "stats.json#/tests"
+  },
+  {
+    "key": "stats.json#/tests:effect",
+    "value": 0.37506719122209203,
+    "source": "stats.json#/tests"
+  },
+  {
+    "key": "descriptive_by_group.csv:n",
+    "value": 12,
+    "source": "descriptive_by_group.csv"
+  },
+  {
+    "key": "descriptive_by_group.csv:mean",
+    "value": 12.429166666666667,
+    "source": "descriptive_by_group.csv"
+  },
+  {
+    "key": "descriptive_by_group.csv:sd",
+    "value": 1.3762429643670109,
+    "source": "descriptive_by_group.csv"
+  },
+  {
+    "key": "descriptive_by_group.csv:n",
+    "value": 12,
+    "source": "descriptive_by_group.csv"
+  },
+  {
+    "key": "descriptive_by_group.csv:mean",
+    "value": 10.4725,
+    "source": "descriptive_by_group.csv"
+  },
+  {
+    "key": "descriptive_by_group.csv:sd",
+    "value": 1.730518183035989,
+    "source": "descriptive_by_group.csv"
+  },
+  {
+    "key": "descriptive_by_group.csv:n",
+    "value": 10,
+    "source": "descriptive_by_group.csv"
+  },
+  {
+    "key": "descriptive_by_group.csv:mean",
+    "value": 9.984,
+    "source": "descriptive_by_group.csv"
+  },
+  {
+    "key": "descriptive_by_group.csv:sd",
+    "value": 1.0437134557807415,
+    "source": "descriptive_by_group.csv"
+  },
+  {
+    "key": "posthoc.csv:significant_pairs",
+    "value": 2,
+    "source": "posthoc.csv"
+  },
+  {
+    "key": "correlations.csv:r",
+    "value": -0.4535914443202632,
+    "source": "correlations.csv"
+  },
+  {
+    "key": "correlations.csv:p",
+    "value": 0.007053961622305054,
+    "source": "correlations.csv"
+  }
+]

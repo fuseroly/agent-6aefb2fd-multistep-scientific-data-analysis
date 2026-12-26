@@ -1,0 +1,12 @@
+{
+  "target": "yield_g",
+  "group": "treatment",
+  "id": "sample_id",
+  "report": {
+    "language": "zh",
+    "answers": [
+      "示例回答：三种处理的产量差异及效应量以 test_results 为准（本例为合成数据，仅演示接口）。"
+    ]
+  },
+  "revision_note": "示例：显式指定角色列"
+}

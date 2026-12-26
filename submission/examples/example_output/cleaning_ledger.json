@@ -1,0 +1,82 @@
+[
+  {
+    "step": "drop_exact_duplicates",
+    "rule": "remove rows identical in all columns (keep first)",
+    "columns": [],
+    "rows_before": 38,
+    "rows_after": 36,
+    "rows_removed": 2,
+    "cells_changed": null,
+    "status": "done",
+    "details": {
+      "removed": 2
+    },
+    "at": "2026-12-26T11:42:33+00:00"
+  },
+  {
+    "step": "drop_missing_target",
+    "rule": "remove rows where the target 'yield_g' is missing",
+    "columns": [],
+    "rows_before": 36,
+    "rows_after": 34,
+    "rows_removed": 2,
+    "cells_changed": null,
+    "status": "done",
+    "details": {
+      "target": "yield_g"
+    },
+    "at": "2026-12-26T11:42:33+00:00"
+  },
+  {
+    "step": "impute_missing",
+    "rule": "missing in 'ph' imputed with median = 6.48; indicator column _was_missing_ph added",
+    "columns": [
+      "ph"
+    ],
+    "rows_before": 34,
+    "rows_after": 34,
+    "rows_removed": 0,
+    "cells_changed": 1,
+    "status": "done",
+    "details": {
+      "column": "ph",
+      "n": 1,
+      "fill": 6.48
+    },
+    "at": "2026-12-26T11:42:33+00:00"
+  },
+  {
+    "step": "flag_outliers",
+    "rule": "IQR rule (1.5×IQR outside Q1/Q3) or robust |z|>3.5 → flag column _outlier_<col>; rows kept",
+    "columns": [
+      "yield_g",
+      "ph"
+    ],
+    "rows_before": 34,
+    "rows_after": 34,
+    "rows_removed": 0,
+    "cells_changed": null,
+    "status": "done",
+    "details": {
+      "counts": {
+        "yield_g": {
+          "iqr_flags": 0,
+          "robust_z_flags": 0,
+          "bounds": [
+            6.5575,
+            15.2375
+          ]
+        },
+        "ph": {
+          "iqr_flags": 0,
+          "robust_z_flags": 0,
+          "bounds": [
+            5.8412500000000005,
+            7.13125
+          ]
+        }
+      }
+    },
+    "at": "2026-12-26T11:42:33+00:00"
+  }
+]

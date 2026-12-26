@@ -1,0 +1,9 @@
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+# optional: only needed when a case provides .xlsx files
+# openpyxl>=3.1
+# Tested with: Python 3.15.2, numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, matplotlib 3.11.2 (Windows)
+# The engine degrades gracefully: without scipy it uses permutation tests; without matplotlib it skips figures;
+# without pandas/numpy it writes result.json with status=failed and an explanatory anomaly.

@@ -1,0 +1,49 @@
+{
+  "fieldmap": [
+    {
+      "field": "sample_id",
+      "column": "sample_id",
+      "match": "exact",
+      "type": "identifier",
+      "unit": null,
+      "description": ""
+    },
+    {
+      "field": "treatment",
+      "column": "treatment",
+      "match": "exact",
+      "type": "categorical",
+      "unit": null,
+      "description": ""
+    },
+    {
+      "field": "yield_g",
+      "column": "yield_g",
+      "match": "exact",
+      "type": "numeric",
+      "unit": "g",
+      "description": ""
+    },
+    {
+      "field": "ph",
+      "column": "ph",
+      "match": "exact",
+      "type": "numeric",
+      "unit": null,
+      "description": ""
+    }
+  ],
+  "roles": {
+    "target": "yield_g",
+    "group": "treatment",
+    "id": "sample_id"
+  },
+  "roles_inferred": [],
+  "coercions": [],
+  "dtypes": {
+    "sample_id": "int64",
+    "treatment": "str",
+    "yield_g": "float64",
+    "ph": "float64"
+  }
+}

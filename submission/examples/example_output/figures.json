@@ -1,0 +1,67 @@
+[
+  {
+    "png": "figures/fig1_group_comparison.png",
+    "pdf": "figures/fig1_group_comparison.pdf",
+    "type": "box+strip",
+    "x": "treatment",
+    "y": "yield_g",
+    "aggregation": "raw observations per group",
+    "error_representation": "box=IQR, whiskers=1.5×IQR, mean marker",
+    "n": 34,
+    "caption": "图1 各 treatment 组的 yield_g 分布（每点一个观测，箱体为四分位距，菱形为均值）"
+  },
+  {
+    "png": "figures/fig2_hist_yield_g.png",
+    "pdf": "figures/fig2_hist_yield_g.pdf",
+    "type": "histogram",
+    "x": "yield_g",
+    "aggregation": "counts in 7 equal-width bins",
+    "error_representation": "none",
+    "n": 34,
+    "caption": "图2 yield_g 的分布直方图（虚线均值，点线中位数）"
+  },
+  {
+    "png": "figures/fig3_hist_ph.png",
+    "pdf": "figures/fig3_hist_ph.pdf",
+    "type": "histogram",
+    "x": "ph",
+    "aggregation": "counts in 7 equal-width bins",
+    "error_representation": "none",
+    "n": 34,
+    "caption": "图3 ph 的分布直方图（虚线均值，点线中位数）"
+  },
+  {
+    "png": "figures/fig4_scatter.png",
+    "pdf": "figures/fig4_scatter.pdf",
+    "type": "scatter+OLS",
+    "x": "yield_g",
+    "y": "ph",
+    "aggregation": "raw observations",
+    "error_representation": "none (OLS line drawn, no CI band)",
+    "n": 34,
+    "caption": "图4 yield_g 与 ph 的散点图及最小二乘直线"
+  },
+  {
+    "png": "figures/fig5_correlation.png",
+    "pdf": "figures/fig5_correlation.pdf",
+    "type": "correlation heatmap",
+    "x": [
+      "yield_g",
+      "ph"
+    ],
+    "aggregation": "pairwise complete Pearson r",
+    "error_representation": "none",
+    "n": 34,
+    "caption": "图5 数值变量 Pearson 相关矩阵"
+  },
+  {
+    "png": "figures/fig6_counts.png",
+    "pdf": "figures/fig6_counts.pdf",
+    "type": "bar (counts)",
+    "x": "treatment",
+    "aggregation": "row counts per category",
+    "error_representation": "none",
+    "n": 34,
+    "caption": "图6 各 treatment 组的样本量"
+  }
+]
